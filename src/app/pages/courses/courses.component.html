@@ -1,0 +1,59 @@
+<div class="courses-container">
+  <a routerLink="/dashboard" class="back-link">← Volver al Dashboard</a>
+
+  <div class="course-header">
+    <div class="module-info">
+      <h1>{{ moduleName }} Cursos</h1>
+      <p class="module-desc">{{ moduleDescription }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="courses.length === 0" class="empty-state">
+    <p>No hay cursos disponibles en este módulo</p>
+  </div>
+
+  <div class="courses-list">
+    <div *ngFor="let course of courses" class="course-card">
+      <div class="course-header-card">
+        <h3>{{ course.title }}</h3>
+        <span class="level-badge" [ngClass]="'level-' + (course.level | lowercase)">
+          {{ course.level }}
+        </span>
+      </div>
+
+      <p class="course-description">{{ course.description }}</p>
+
+      <div class="course-meta">
+        <span class="meta-item">⏱️ {{ course.duration_hours }} horas</span>
+        <span class="meta-item">👨‍🏫 {{ course.instructor }}</span>
+      </div>
+
+      <div class="progress-bar" *ngIf="getProgressPercentage(course.id) > 0">
+        <div class="progress-fill" [style.width.%]="getProgressPercentage(course.id)"></div>
+      </div>
+
+      <div class="course-actions">
+        <button
+          *ngIf="!isCourseCompleted(course.id)"
+          (click)="startCourse(course.id)"
+          class="btn btn-primary"
+          [disabled]="isCourseStarted(course.id)"
+        >
+          {{ isCourseStarted(course.id) ? '▶️ En Progreso' : '▶️ Iniciar Curso' }}
+        </button>
+
+        <button
+          *ngIf="isCourseStarted(course.id) && !isCourseCompleted(course.id)"
+          (click)="completeCourse(course.id)"
+          class="btn btn-success"
+        >
+          ✅ Marcar como Completado
+        </button>
+
+        <span *ngIf="isCourseCompleted(course.id)" class="badge-completed">
+          🏅 Completado
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

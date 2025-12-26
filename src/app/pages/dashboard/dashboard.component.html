@@ -1,0 +1,60 @@
+<div class="dashboard">
+  <div class="header">
+    <h1>📊 Dashboard de Capacitaciones</h1>
+    <p class="subtitle">Bienvenido, aquí puedes ver tu progreso y acceder a los cursos</p>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-section">
+    <h2>📈 Tu Progreso</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-number">{{ stats.coursesStarted }}</div>
+        <div class="stat-label">Cursos Iniciados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number">{{ stats.coursesCompleted }}</div>
+        <div class="stat-label">Cursos Completados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-number">{{ stats.averageCompletion }}%</div>
+        <div class="stat-label">Progreso Promedio</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏅</div>
+        <div class="stat-number">{{ stats.badgesEarned }}</div>
+        <div class="stat-label">Insignias Ganadas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Módulos de Capacitación -->
+  <div class="modules-section">
+    <h2>📚 Módulos de Capacitación</h2>
+    <p class="section-subtitle">Selecciona un módulo para ver los cursos disponibles</p>
+
+    <div *ngIf="modules.length === 0" class="empty-state">
+      <p>Cargando módulos...</p>
+    </div>
+
+    <div class="modules-grid">
+      <div 
+        *ngFor="let module of modules" 
+        class="module-card"
+        [routerLink]="['/courses', module.id]"
+      >
+        <div class="module-icon">{{ module.icon }}</div>
+        <h3>{{ module.name }}</h3>
+        <p class="module-description">{{ module.description }}</p>
+        <div class="module-action">
+          <button class="btn-view-courses">
+            Ver Cursos →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

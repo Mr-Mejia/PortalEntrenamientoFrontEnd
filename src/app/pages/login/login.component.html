@@ -1,0 +1,73 @@
+<div class="login-container">
+  <div class="login-box">
+    <h1>📚 Portal de Capacitaciones</h1>
+    <p class="subtitle">Inicia sesión para continuar</p>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label>Usuario</label>
+        <input
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="demo_user o admin"
+          class="input"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="demo123 o admin123"
+          class="input"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Iniciando...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+
+    <div class="divider">O</div>
+
+    <button (click)="registerMode = !registerMode" class="btn btn-secondary">
+      {{ registerMode ? 'Volver a Login' : 'Crear Nueva Cuenta' }}
+    </button>
+
+    <div *ngIf="registerMode" class="register-form">
+      <h3>Registrarse</h3>
+      <div class="form-group">
+        <label>Usuario</label>
+        <input [(ngModel)]="regUsername" name="regUsername" class="input" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="regEmail" name="regEmail" class="input" />
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="regPassword" name="regPassword" class="input" />
+      </div>
+      <div class="form-group">
+        <label>Confirmar Contraseña</label>
+        <input type="password" [(ngModel)]="regConfirmPassword" name="regConfirmPassword" class="input" />
+      </div>
+      <button (click)="onRegister()" class="btn btn-primary">Crear Cuenta</button>
+    </div>
+
+    <div class="demo-creds">
+      <p><strong>Demo Credentials:</strong></p>
+      <p>Usuario: demo_user | Contraseña: demo123</p>
+      <p>Usuario: admin | Contraseña: admin123</p>
+    </div>
+  </div>
+</div>

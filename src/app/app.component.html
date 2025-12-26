@@ -1,0 +1,31 @@
+<div class="app-container">
+  <!-- Navbar -->
+  <nav class="navbar" *ngIf="isAuthenticated">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <h1>📚 Portal de Capacitaciones</h1>
+      </div>
+      <div class="nav-links">
+        <a routerLink="/dashboard" class="nav-link">Dashboard</a>
+        <a routerLink="/profile" class="nav-link">Mi Perfil</a>
+        <a routerLink="/admin" class="nav-link" *ngIf="currentUser?.role === 'admin'">Admin</a>
+      </div>
+      <div class="nav-user">
+        <span class="user-info">
+          👤 {{ currentUser?.username }}
+          <span class="role-badge" [ngClass]="'role-' + (currentUser?.role || 'user')">
+            {{ currentUser?.role | uppercase }}
+          </span>
+        </span>
+        <button (click)="logout()" class="btn-logout">
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

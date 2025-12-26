@@ -1,0 +1,142 @@
+.courses-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .back-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 1rem;
+      transition: opacity 0.3s;
+    }
+    .back-link:hover {
+      opacity: 0.8;
+    }
+    h1 {
+      color: white;
+      margin: 1rem 0 0.5rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .module-desc {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .courses-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .course-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s;
+    }
+    .course-card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+    .course-header h3 {
+      margin: 0;
+      color: #333;
+    }
+    .level-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .level-principiante {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .level-intermedio {
+      background: #fff3e0;
+      color: #e65100;
+    }
+    .level-avanzado {
+      background: #f3e5f5;
+      color: #6a1b9a;
+    }
+    .course-description {
+      color: #666;
+      margin: 0.5rem 0 1rem;
+      line-height: 1.5;
+    }
+    .course-meta {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      color: #888;
+      font-size: 0.95rem;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .progress-bar {
+      background: #e0e0e0;
+      height: 8px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      height: 100%;
+      transition: width 0.3s;
+    }
+    .course-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+      flex: 1;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5568d3;
+    }
+    .btn-success {
+      background: #4caf50;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #45a049;
+    }
+    .badge-completed {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      font-weight: 500;
+    }
+    .empty-state {
+      background: white;
+      padding: 3rem;
+      border-radius: 8px;
+      text-align: center;
+      color: #999;
+    }
